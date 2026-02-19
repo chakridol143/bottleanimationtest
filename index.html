@@ -1,0 +1,1015 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spice Bottle Scroll Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #250b04;
+      --rust-950: #2e0b04;
+      --rust-900: #431207;
+      --rust-800: #67200c;
+      --rust-700: #8a2c11;
+      --amber-500: #e7a428;
+      --amber-400: #f0b53f;
+      --amber-300: #ffd169;
+      --cream-200: #f6deb2;
+      --cream-100: #fff1d8;
+      --line: rgba(243, 186, 81, 0.78);
+      --glass: rgba(34, 10, 5, 0.5);
+      --sequence-progress: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--rust-950);
+      color: var(--cream-200);
+      font-family: "Barlow", "Segoe UI", sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(100vw 75vh at 50% -10%, rgba(189, 80, 20, 0.38), transparent 62%),
+        linear-gradient(180deg, #2d0d04 0%, #3e1407 30%, #2e0b04 100%);
+    }
+
+    .display {
+      font-family: "Anton", "Impact", sans-serif;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      min-height: 44vh;
+      display: grid;
+      place-items: end center;
+      text-align: center;
+      padding: 2.5rem 1.25rem 2rem;
+      gap: 0.65rem;
+    }
+
+    .intro .kicker {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: rgba(250, 212, 141, 0.82);
+      text-transform: uppercase;
+    }
+
+    .intro h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 4.6rem);
+      line-height: 0.95;
+      color: var(--amber-300);
+    }
+
+    .intro p {
+      margin: 0;
+      max-width: 60ch;
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      color: rgba(255, 224, 174, 0.88);
+    }
+
+    #experience {
+      position: relative;
+      height: 560vh;
+      isolation: isolate;
+    }
+
+    .scene {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(120vw 75vh at 12% 18%, rgba(255, 157, 64, 0.22), transparent 57%),
+        radial-gradient(90vw 64vh at 88% 42%, rgba(185, 61, 14, 0.24), transparent 66%),
+        linear-gradient(180deg, var(--rust-700) 0%, var(--rust-800) 48%, var(--rust-900) 100%);
+    }
+
+    .scene::before,
+    .scene::after {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .scene::before {
+      background:
+        repeating-radial-gradient(circle at 20% 18%, rgba(89, 31, 10, 0.2) 0 18px, transparent 18px 110px),
+        repeating-radial-gradient(circle at 82% 72%, rgba(94, 33, 10, 0.17) 0 20px, transparent 20px 130px);
+      opacity: 0.65;
+      transform: scale(calc(1 + var(--sequence-progress) * 0.15));
+      transform-origin: center;
+    }
+
+    .scene::after {
+      background:
+        linear-gradient(180deg, rgba(30, 8, 3, 0.32) 0%, rgba(27, 8, 3, 0.6) 80%),
+        radial-gradient(130% 85% at 50% 120%, rgba(18, 6, 2, 0.86) 24%, transparent 76%),
+        linear-gradient(90deg, rgba(19, 7, 3, 0.48) 0%, transparent 18%, transparent 82%, rgba(19, 7, 3, 0.48) 100%);
+      z-index: 8;
+    }
+
+    .topbar {
+      position: absolute;
+      top: 1.2rem;
+      left: 1.2rem;
+      right: 1.2rem;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      transform: translateY(calc(var(--sequence-progress) * -1.6rem));
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.72rem 1.22rem;
+      font: 800 0.96rem/1 "Barlow", sans-serif;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--amber-400);
+      cursor: pointer;
+      transition: transform 180ms ease, filter 180ms ease;
+    }
+
+    .pill:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .logo {
+      text-align: center;
+      color: var(--amber-500);
+      font-size: clamp(1.35rem, 1.9vw, 1.9rem);
+      line-height: 0.86;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.26));
+      transform: scale(calc(1 - var(--sequence-progress) * 0.06));
+    }
+
+    .dotline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 5.55rem;
+      z-index: 13;
+      border-top: 5px dotted var(--line);
+      opacity: calc(1 - var(--sequence-progress) * 0.45);
+    }
+
+    .hero-copy {
+      position: absolute;
+      left: clamp(1rem, 2.5vw, 2.2rem);
+      top: clamp(6.4rem, 16vh, 8rem);
+      z-index: 12;
+      max-width: min(62vw, 900px);
+      transform: translate3d(
+        calc(var(--sequence-progress) * -7vw),
+        calc(var(--sequence-progress) * -15vh),
+        0
+      );
+      opacity: calc(1 - (var(--sequence-progress) * 0.68));
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .hero-copy .eyebrow {
+      margin: 0 0 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(247, 214, 160, 0.86);
+    }
+
+    .hero-title {
+      margin: 0;
+      color: var(--amber-400);
+      font-size: clamp(2.9rem, 12.5vw, 13.3rem);
+      line-height: 0.84;
+      text-wrap: balance;
+    }
+
+    .hero-note {
+      margin: 1rem 0 0;
+      max-width: 23ch;
+      font-size: clamp(0.95rem, 1.32vw, 1.32rem);
+      font-weight: 600;
+      line-height: 1.24;
+      color: rgba(255, 216, 157, 0.92);
+    }
+
+    .canvas-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      transform: translate3d(0, calc(var(--sequence-progress) * -4.3vh), 0);
+      will-change: transform;
+    }
+
+    #sequenceCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 25px 34px rgba(16, 5, 2, 0.55));
+    }
+
+    .floating-copy {
+      position: absolute;
+      left: clamp(0.9rem, 2vw, 1.8rem);
+      bottom: clamp(1.1rem, 3vh, 2rem);
+      z-index: 14;
+      max-width: 22ch;
+      font-size: clamp(0.95rem, 1.25vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.015em;
+      color: rgba(255, 206, 129, 0.95);
+      text-transform: uppercase;
+      opacity: calc(1 - (var(--sequence-progress) * 0.5));
+      transform: translate3d(0, calc(var(--sequence-progress) * 4vh), 0);
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .utility {
+      position: absolute;
+      right: clamp(0.8rem, 1.8vw, 1.45rem);
+      bottom: clamp(0.9rem, 2.8vh, 1.7rem);
+      z-index: 17;
+      display: flex;
+      gap: 0.6rem;
+      transform: translate3d(0, calc(var(--sequence-progress) * 2.2vh), 0);
+      will-change: transform;
+    }
+
+    .utility button {
+      width: 3.45rem;
+      height: 3.45rem;
+      border-radius: 50%;
+      border: 0;
+      font: 900 1.2rem/1 "Barlow", sans-serif;
+      color: var(--ink);
+      background: var(--amber-400);
+      box-shadow: 0 10px 16px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    .stats {
+      position: absolute;
+      left: 50%;
+      bottom: 1.45rem;
+      transform: translateX(-50%);
+      z-index: 16;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 190px));
+      gap: 0.65rem;
+      width: min(92vw, 620px);
+      opacity: calc(var(--sequence-progress) * 1.15);
+      pointer-events: none;
+    }
+
+    .stat-card {
+      border: 1px solid rgba(244, 177, 57, 0.42);
+      border-radius: 0.9rem;
+      background: rgba(44, 13, 6, 0.68);
+      padding: 0.74rem 0.85rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .stat-label {
+      display: block;
+      margin-bottom: 0.28rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 204, 136, 0.88);
+    }
+
+    .stat-value {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff3dd;
+    }
+
+    .hud {
+      position: absolute;
+      right: 1rem;
+      top: 6.3rem;
+      z-index: 17;
+      padding: 0.38rem 0.66rem;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 190, 83, 0.32);
+      background: rgba(35, 10, 4, 0.52);
+      color: rgba(255, 225, 174, 0.94);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    #loadingUi {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(360px, 88vw);
+      z-index: 22;
+      border-radius: 1rem;
+      padding: 1rem 1.05rem;
+      border: 1px solid rgba(251, 203, 117, 0.35);
+      background: var(--glass);
+      backdrop-filter: blur(6px);
+      transition: opacity 240ms ease, visibility 240ms ease;
+    }
+
+    #loadingUi.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loading-title {
+      margin: 0 0 0.3rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffe4b6;
+    }
+
+    .loading-sub {
+      margin: 0 0 0.65rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: rgba(255, 220, 165, 0.9);
+    }
+
+    .loading-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(247, 195, 101, 0.22);
+    }
+
+    #loadingFill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #f0b338 0%, #ffdf91 100%);
+      transition: width 110ms linear;
+    }
+
+    .content {
+      position: relative;
+      z-index: 3;
+      padding: clamp(2.2rem, 5vw, 4rem) clamp(1rem, 3vw, 2.6rem);
+      background:
+        linear-gradient(180deg, rgba(43, 14, 6, 0.96) 0%, rgba(37, 12, 5, 0.98) 100%);
+    }
+
+    .content-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .panel {
+      border: 1px solid rgba(244, 176, 53, 0.2);
+      background:
+        linear-gradient(155deg, rgba(92, 31, 12, 0.5) 0%, rgba(49, 15, 6, 0.7) 100%);
+      border-radius: 1.1rem;
+      padding: 1rem;
+      color: rgba(255, 224, 170, 0.94);
+    }
+
+    .panel h3 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.1rem, 2.1vw, 1.7rem);
+      color: #ffd789;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+
+    .panel p {
+      margin: 0;
+      line-height: 1.33;
+      font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+    }
+
+    .span-6 {
+      grid-column: span 6;
+    }
+
+    .span-4 {
+      grid-column: span 4;
+    }
+
+    .span-8 {
+      grid-column: span 8;
+    }
+
+    .closing {
+      min-height: 42vh;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      gap: 0.7rem;
+      padding: 2rem 1.2rem 3rem;
+      background:
+        radial-gradient(80vw 46vh at 50% -10%, rgba(255, 147, 56, 0.19), transparent 70%),
+        #2a0b04;
+    }
+
+    .closing h2 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 4.1rem);
+      color: var(--amber-300);
+      line-height: 0.96;
+    }
+
+    .closing p {
+      margin: 0;
+      max-width: 52ch;
+      color: rgba(255, 221, 169, 0.86);
+      font-size: clamp(1rem, 1.7vw, 1.2rem);
+    }
+
+    @media (max-width: 1080px) {
+      .pill {
+        padding: 0.64rem 0.96rem;
+        font-size: 0.86rem;
+      }
+
+      .dotline {
+        top: 5.25rem;
+      }
+
+      .hero-copy {
+        max-width: 84vw;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        top: 0.82rem;
+        left: 0.7rem;
+        right: 0.7rem;
+        gap: 0.45rem;
+      }
+
+      .pill-row {
+        gap: 0.36rem;
+      }
+
+      .pill {
+        padding: 0.52rem 0.74rem;
+        font-size: 0.72rem;
+      }
+
+      .logo {
+        font-size: 1rem;
+      }
+
+      .dotline {
+        top: 4.58rem;
+        border-top-width: 4px;
+      }
+
+      .hero-copy {
+        left: 0.72rem;
+        top: 5.35rem;
+      }
+
+      .hero-note {
+        max-width: 19ch;
+      }
+
+      .hud {
+        top: 5.1rem;
+        right: 0.72rem;
+        font-size: 0.72rem;
+      }
+
+      .utility button {
+        width: 3rem;
+        height: 3rem;
+      }
+
+      .stats {
+        width: min(94vw, 560px);
+        grid-template-columns: repeat(3, minmax(90px, 1fr));
+        bottom: 0.9rem;
+      }
+
+      .stat-card {
+        padding: 0.58rem;
+      }
+
+      .stat-label {
+        font-size: 0.62rem;
+      }
+
+      .stat-value {
+        font-size: 0.92rem;
+      }
+
+      .content-grid {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+      }
+
+      .span-4,
+      .span-6,
+      .span-8 {
+        grid-column: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+      }
+
+      #loadingFill {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="intro" aria-label="Intro text">
+      <p class="kicker">Scroll-driven product storytelling</p>
+      <h1 class="display">Bottle Sequence Experience</h1>
+      <p>Keep scrolling to reveal a cinematic transparent bottle animation while the entire background, typography, and supporting content move together.</p>
+    </section>
+
+    <section id="experience" aria-label="Interactive bottle sequence">
+      <div class="scene">
+        <header class="topbar" aria-label="Navigation mockup">
+          <div class="pill-row">
+            <button class="pill" type="button">Sauce</button>
+            <button class="pill" type="button">About</button>
+            <button class="pill" type="button">Recipes</button>
+            <button class="pill" type="button">Lab</button>
+          </div>
+          <div class="logo display">Spice<br>Bottle</div>
+          <div class="pill-row">
+            <button class="pill" type="button">Contact</button>
+            <button class="pill" type="button">Buy Now</button>
+          </div>
+        </header>
+
+        <div class="dotline" aria-hidden="true"></div>
+
+        <div class="hero-copy" aria-hidden="true">
+          <p class="eyebrow">Limited Batch / Pour Collection</p>
+          <h2 class="display hero-title">A New Angle<br>Of Flavor</h2>
+          <p class="hero-note">Dummy campaign copy: crafted tomato blend, bright heat, and rich spice depth engineered for modern kitchens.</p>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="sequenceCanvas" role="img" aria-label="Bottle image sequence"></canvas>
+        </div>
+
+        <p class="floating-copy" aria-hidden="true">Discover how velvety texture, natural color, and aromatic spice layers elevate every meal.</p>
+
+        <div class="utility" aria-label="Utility mock controls">
+          <button type="button" aria-label="Bottle icon">B</button>
+          <button type="button" aria-label="Cart icon">C</button>
+        </div>
+
+        <div class="stats" aria-hidden="true">
+          <div class="stat-card">
+            <span class="stat-label">Heat Level</span>
+            <span class="stat-value">07 / 10</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Batch No</span>
+            <span class="stat-value">S26-118</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Scroll</span>
+            <span id="scrollPercent" class="stat-value">0%</span>
+          </div>
+        </div>
+
+        <div class="hud">Frame <span id="frameLabel">1</span> / <span id="totalCount">200</span></div>
+
+        <div id="loadingUi" aria-live="polite">
+          <p class="loading-title">Preparing Sequence</p>
+          <p class="loading-sub"><span id="loadedCount">0</span>/<span id="loadingTotal">200</span> frames loaded</p>
+          <div class="loading-track"><div id="loadingFill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" aria-label="Dummy supporting content">
+      <div class="content-grid">
+        <article class="panel span-6">
+          <h3 class="display">Flavor Notes</h3>
+          <p>Roasted tomato sweetness opens first, then warm pepper layers rise with a clean finish. Use this block as placeholder marketing copy for product launch storytelling.</p>
+        </article>
+        <article class="panel span-6">
+          <h3 class="display">Kitchen Pairing</h3>
+          <p>Try it with grilled vegetables, wraps, and noodle bowls. This section is intentionally dummy content so your layout feels complete while you finalize real brand text.</p>
+        </article>
+        <article class="panel span-4">
+          <h3 class="display">Texture</h3>
+          <p>Silky, pourable viscosity designed to coat ingredients evenly.</p>
+        </article>
+        <article class="panel span-4">
+          <h3 class="display">Aroma</h3>
+          <p>Bright chili aroma with subtle smoky undertones and citrus lift.</p>
+        </article>
+        <article class="panel span-4">
+          <h3 class="display">Finish</h3>
+          <p>Long finish with balanced heat that does not overpower the dish.</p>
+        </article>
+        <article class="panel span-8">
+          <h3 class="display">Production Story</h3>
+          <p>Placeholder long-form paragraph. Every bottle is filled in controlled micro-batches, then chilled to lock in color and aroma. Replace this text with your final product process narrative and ingredient sourcing details.</p>
+        </article>
+        <article class="panel span-4">
+          <h3 class="display">Serve Ideas</h3>
+          <p>Drizzle over tacos, mix into dips, or blend into creamy dressings for punchy color and flavor.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing" aria-label="Closing message">
+      <h2 class="display">Scroll Up To Replay</h2>
+      <p>The bottle sequence moves forward and backward with your scroll, while the background typography and overlays stay visible and animated throughout.</p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const config = {
+        startFrame: 1,
+        totalFrames: 200,
+        zeroPad: 3,
+        filePrefix: "ezgif-frame-",
+        fileExt: "png",
+        basePath: "frames",
+        maxParallelLoads: Math.min(12, Math.max(4, navigator.hardwareConcurrency || 8)),
+        maxDpr: 2,
+        interpolation: prefersReducedMotion ? 1 : 0.14,
+        easingStrength: 0.22,
+        settleThreshold: 0.00035,
+        minScrollVh: 360,
+        vhPerFrame: 2.45,
+        coverScale: 0.92,
+        verticalOffsetPx: 4
+      };
+
+      const experience = document.getElementById("experience");
+      const canvas = document.getElementById("sequenceCanvas");
+      const loadingUi = document.getElementById("loadingUi");
+      const loadingFill = document.getElementById("loadingFill");
+      const loadedCountEl = document.getElementById("loadedCount");
+      const loadingTotalEl = document.getElementById("loadingTotal");
+      const totalCountEl = document.getElementById("totalCount");
+      const frameLabelEl = document.getElementById("frameLabel");
+      const scrollPercentEl = document.getElementById("scrollPercent");
+
+      const ctx = canvas.getContext("2d", {
+        alpha: true,
+        desynchronized: true
+      });
+
+      if (!ctx) {
+        loadingUi.innerHTML = "<p class='loading-title'>Canvas Error</p><p class='loading-sub'>2D canvas is unavailable in this browser.</p>";
+        return;
+      }
+
+      const state = {
+        images: [],
+        loaded: new Uint8Array(config.totalFrames),
+        loadedCount: 0,
+        targetProgress: 0,
+        currentProgress: 0,
+        canvasCssWidth: 0,
+        canvasCssHeight: 0,
+        lastDrawnIndex: -1,
+        rafId: 0
+      };
+
+      totalCountEl.textContent = String(config.totalFrames);
+      loadingTotalEl.textContent = String(config.totalFrames);
+
+      function clamp(value, min, max) {
+        return Math.max(min, Math.min(max, value));
+      }
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function smoothstep(value) {
+        return value * value * (3 - 2 * value);
+      }
+
+      function frameNumberToPath(frameNumber) {
+        const padded = String(frameNumber).padStart(config.zeroPad, "0");
+        return `${config.basePath}/${config.filePrefix}${padded}.${config.fileExt}`;
+      }
+
+      function loadImage(src) {
+        return new Promise((resolve, reject) => {
+          const image = new Image();
+          image.decoding = "async";
+          image.onload = async () => {
+            try {
+              if (typeof image.decode === "function") {
+                await image.decode();
+              }
+            } catch {
+              // decode errors are safe to ignore when onload already fired.
+            }
+            resolve(image);
+          };
+          image.onerror = () => reject(new Error(`Failed to load ${src}`));
+          image.src = src;
+        });
+      }
+
+      function updateLoadingUi() {
+        const ratio = state.loadedCount / config.totalFrames;
+        loadedCountEl.textContent = String(state.loadedCount);
+        loadingFill.style.width = `${(ratio * 100).toFixed(2)}%`;
+      }
+
+      function hideLoadingUi() {
+        loadingUi.classList.add("hidden");
+      }
+
+      function setExperienceHeight() {
+        // Large scroll range keeps high frame counts smooth and easy to scrub.
+        const scrollVh = Math.max(config.minScrollVh, Math.round(config.totalFrames * config.vhPerFrame));
+        experience.style.height = `${scrollVh}vh`;
+      }
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, config.maxDpr);
+        const cssWidth = Math.max(1, Math.round(canvas.clientWidth));
+        const cssHeight = Math.max(1, Math.round(canvas.clientHeight));
+        const pixelWidth = Math.max(1, Math.round(cssWidth * dpr));
+        const pixelHeight = Math.max(1, Math.round(cssHeight * dpr));
+
+        if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+          canvas.width = pixelWidth;
+          canvas.height = pixelHeight;
+
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+
+          state.canvasCssWidth = cssWidth;
+          state.canvasCssHeight = cssHeight;
+          state.lastDrawnIndex = -1;
+        }
+      }
+
+      function getExperienceProgress() {
+        const rect = experience.getBoundingClientRect();
+        const scrollRange = rect.height - window.innerHeight;
+
+        if (scrollRange <= 0) {
+          return rect.top <= 0 ? 1 : 0;
+        }
+
+        return clamp((-rect.top) / scrollRange, 0, 1);
+      }
+
+      function mapProgressToFrame(progress) {
+        const clamped = clamp(progress, 0, 1);
+        const eased = lerp(clamped, smoothstep(clamped), config.easingStrength);
+        return Math.round(eased * (config.totalFrames - 1));
+      }
+
+      function getNearestLoadedFrameIndex(index) {
+        if (state.loaded[index]) {
+          return index;
+        }
+
+        for (let offset = 1; offset < config.totalFrames; offset += 1) {
+          const prev = index - offset;
+          if (prev >= 0 && state.loaded[prev]) {
+            return prev;
+          }
+
+          const next = index + offset;
+          if (next < config.totalFrames && state.loaded[next]) {
+            return next;
+          }
+        }
+
+        return -1;
+      }
+
+      function drawFrame(index) {
+        const safeIndex = clamp(index, 0, config.totalFrames - 1);
+        const drawIndex = getNearestLoadedFrameIndex(safeIndex);
+
+        if (drawIndex < 0) {
+          return;
+        }
+
+        const image = state.images[drawIndex];
+        if (!image) {
+          return;
+        }
+
+        const width = state.canvasCssWidth || canvas.clientWidth;
+        const height = state.canvasCssHeight || canvas.clientHeight;
+
+        if (width <= 0 || height <= 0) {
+          return;
+        }
+
+        if (drawIndex === state.lastDrawnIndex) {
+          return;
+        }
+
+        const scale = Math.min(
+          (width * config.coverScale) / image.naturalWidth,
+          (height * config.coverScale) / image.naturalHeight
+        );
+
+        const drawWidth = image.naturalWidth * scale;
+        const drawHeight = image.naturalHeight * scale;
+        const x = (width - drawWidth) * 0.5;
+        const y = (height - drawHeight) * 0.5 + config.verticalOffsetPx;
+
+        ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(image, x, y, drawWidth, drawHeight);
+
+        state.lastDrawnIndex = drawIndex;
+        frameLabelEl.textContent = String(drawIndex + 1);
+      }
+
+      function updateProgressUi(progress) {
+        document.documentElement.style.setProperty("--sequence-progress", progress.toFixed(5));
+        scrollPercentEl.textContent = `${Math.round(progress * 100)}%`;
+      }
+
+      function render() {
+        const delta = state.targetProgress - state.currentProgress;
+        state.currentProgress += delta * config.interpolation;
+
+        if (Math.abs(delta) < config.settleThreshold) {
+          state.currentProgress = state.targetProgress;
+        }
+
+        const frameIndex = mapProgressToFrame(state.currentProgress);
+        drawFrame(frameIndex);
+        updateProgressUi(state.currentProgress);
+
+        if (Math.abs(state.targetProgress - state.currentProgress) > config.settleThreshold) {
+          state.rafId = requestAnimationFrame(render);
+        } else {
+          state.rafId = 0;
+        }
+      }
+
+      function requestRender() {
+        if (state.rafId === 0) {
+          state.rafId = requestAnimationFrame(render);
+        }
+      }
+
+      function onScroll() {
+        state.targetProgress = getExperienceProgress();
+        requestRender();
+      }
+
+      let resizeTimer = 0;
+      function onResize() {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          resizeCanvas();
+          state.targetProgress = getExperienceProgress();
+          state.currentProgress = state.targetProgress;
+          drawFrame(mapProgressToFrame(state.currentProgress));
+          updateProgressUi(state.currentProgress);
+          requestRender();
+        }, 90);
+      }
+
+      async function preloadFrames() {
+        // First frame loads first for instant first paint, then others in parallel.
+        const firstSrc = frameNumberToPath(config.startFrame);
+        const firstImage = await loadImage(firstSrc);
+
+        state.images = new Array(config.totalFrames);
+        state.images[0] = firstImage;
+        state.loaded[0] = 1;
+        state.loadedCount = 1;
+        updateLoadingUi();
+
+        resizeCanvas();
+        drawFrame(0);
+
+        let nextIndex = 1;
+        const workerCount = Math.min(config.maxParallelLoads, config.totalFrames - 1);
+
+        const workers = Array.from({ length: workerCount }, async () => {
+          while (true) {
+            const index = nextIndex;
+            nextIndex += 1;
+
+            if (index >= config.totalFrames) {
+              return;
+            }
+
+            const frameNumber = config.startFrame + index;
+            const src = frameNumberToPath(frameNumber);
+
+            try {
+              const image = await loadImage(src);
+              state.images[index] = image;
+              state.loaded[index] = 1;
+              state.loadedCount += 1;
+              updateLoadingUi();
+            } catch {
+              console.warn(`[sequence] Missing frame ${frameNumber}: ${src}`);
+            }
+          }
+        });
+
+        if (workers.length > 0) {
+          await Promise.all(workers);
+        }
+
+        if (state.loadedCount === 0) {
+          throw new Error("No frames were loaded.");
+        }
+
+        hideLoadingUi();
+      }
+
+      async function init() {
+        setExperienceHeight();
+        resizeCanvas();
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onResize, { passive: true });
+        window.addEventListener("orientationchange", onResize, { passive: true });
+
+        try {
+          await preloadFrames();
+          state.targetProgress = getExperienceProgress();
+          state.currentProgress = state.targetProgress;
+          drawFrame(mapProgressToFrame(state.currentProgress));
+          updateProgressUi(state.currentProgress);
+          requestRender();
+        } catch (error) {
+          console.error(error);
+          loadingUi.innerHTML = "<p class='loading-title'>Load Error</p><p class='loading-sub'>Missing frames. Keep 200 PNG files in ./frames.</p>";
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
